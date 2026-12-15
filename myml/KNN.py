@@ -99,15 +99,15 @@ X_train = np.array([
     [8, 8]
 ])
 
-y_train = np.array([0, 0, 1, 1, 1, 0])
+# y_train = np.array([0, 0, 1, 1, 1, 0])
 
-X_test = np.array([
-    [2, 1],
-    [7, 6],
-    [4, 4]
-])
+# X_test = np.array([
+#     [2, 1],
+#     [7, 6],
+#     [4, 4]
+# ])
 
-model = KNN(k=3)
-model.fit(X_train, y_train)
+# model = KNN(k=3)
+# model.fit(X_train, y_train)
 
-print(model.predict(X_test))
+# print(model.predict(X_test))

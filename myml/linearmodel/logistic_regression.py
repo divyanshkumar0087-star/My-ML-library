@@ -1,3 +1,5 @@
+from myml.crossentropy import categorical_crossentropy
+from myml.softmax import softmax
 import numpy as np
 
 class LogisticRegression:
