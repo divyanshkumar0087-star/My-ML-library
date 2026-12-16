@@ -3,7 +3,10 @@ import numpy as np
 def accuracy_score(y_t,y_p):
     total_correct=np.sum(y_t==y_p)#it gives the sum of the total number of matching values between the array 1 and array 2
     m=y_t.shape[0]
-    accuracy_score=total_correct/m
+    if m is 0:
+         raise ValueError ("input arrays kyu dal rhe ho bhai")
+    else:
+        accuracy_score=total_correct/m
     return accuracy_score
 
 # y_t=np.array([0,1,1,0,1])

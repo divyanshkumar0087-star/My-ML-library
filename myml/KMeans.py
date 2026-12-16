@@ -108,41 +108,35 @@ class KMeans:#chutiya cheez
        return Answer
 
          
-import numpy as np
+# import numpy as np
 
-X = np.array([
-    [1, 2],
-    [2, 1],
-    [2, 3],
-    [3, 2],
-    [8, 9],
-    [9, 8],
-    [9, 10],
-    [10, 9],
-    [15, 16],
-    [16, 15],
-    [16, 17],
-    [17, 16]
-])
-model = KMeans(k=3)
-model.fit(X)
+# X = np.array([
+#     [1, 2],
+#     [2, 1],
+#     [2, 3],
+#     [3, 2],
+#     [8, 9],
+#     [9, 8],
+#     [9, 10],
+#     [10, 9],
+#     [15, 16],
+#     [16, 15],
+#     [16, 17],
+#     [17, 16]
+# ])
+# model = KMeans(k=3)
+# model.fit(X)
 
-print("Centroids:")
-print(model.centroid)
+# print("Centroids:")
+# print(model.centroid)
 
-print("Predictions:")
-print(model.predict(X))      
+# print("Predictions:")
+# print(model.predict(X))      
 
-X_test = np.array([
-    [2, 2],
-    [9, 9],
-    [16, 16]
-])
+# X_test = np.array([
+#     [2, 2],
+#     [9, 9],
+#     [16, 16]
+# ])
 
-print("this is the 2nd one",model.predict(X_test))
-            
-
-                
-
-
-                
+# print("this is the 2nd one",model.predict(X_test))
