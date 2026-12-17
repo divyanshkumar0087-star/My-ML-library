@@ -30,3 +30,19 @@ class LabelEncoder:
         self.fit(X)
         result=self.transform(X)
         return result
+
+    def inverse_transform(self,y):
+        if self.mapping_ is None:
+            raise ValueError("call fit before calling inverse transform")
+        
+        final=[]
+        for i in y:
+            if i not in self.mapping_.values():
+                    raise ValueError (f" unknown category:{i}")
+            final.append(self.classes_[i])
+
+        return final
+
+print(encoder.inverse_transform([2, 0, 1]))
+print(encoder.inverse_transform([0, 1, 10]))
+print(encoder.inverse_transform([-1, 0, 1]))
