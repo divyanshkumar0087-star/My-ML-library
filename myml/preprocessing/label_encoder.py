@@ -43,6 +43,3 @@ class LabelEncoder:
 
         return final
 
-print(encoder.inverse_transform([2, 0, 1]))
-print(encoder.inverse_transform([0, 1, 10]))
-print(encoder.inverse_transform([-1, 0, 1]))
