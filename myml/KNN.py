@@ -136,33 +136,33 @@ class KNN:
 
 
 
-X_train = np.array([
-    [1, 1],
-    [2, 2],
-    [3, 3],
-    [6, 6],
-    [7, 7],
-    [8, 8]
-])
+# X_train = np.array([
+#     [1, 1],
+#     [2, 2],
+#     [3, 3],
+#     [6, 6],
+#     [7, 7],
+#     [8, 8]
+# ])
 
-y_train = np.array([
-    "Gryffindor",
-    "Hufflepuff",
-    "Ravenclaw",
-    "Hufflepuff",
-    "Ravenclaw",
-    "Ravenclaw"
-])
+# y_train = np.array([
+#     "Gryffindor",
+#     "Hufflepuff",
+#     "Ravenclaw",
+#     "Hufflepuff",
+#     "Ravenclaw",
+#     "Ravenclaw"
+# ])
 
-X_test = np.array([
-    [2, 1],
-    [7, 6],
-    [4, 4]
-])
+# X_test = np.array([
+#     [2, 1],
+#     [7, 6],
+#     [4, 4]
+# ])
 
-model = KNN(k=3)
-model.fit(X_train, y_train)
+# model = KNN(k=3)
+# model.fit(X_train, y_train)
 
-predictions = model.predict(X_test)
+# predictions = model.predict(X_test)
 
-print(predictions)
+# print(predictions)
