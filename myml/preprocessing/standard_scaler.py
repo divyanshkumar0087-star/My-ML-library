@@ -21,7 +21,7 @@ class StandardScaler:
 
         # X=X/self.scale_        
         X=(X-self.mean_)/self.scale_
-        return x
+        return X
 
     def fit_transform(self,X):
         self.fit(X)
