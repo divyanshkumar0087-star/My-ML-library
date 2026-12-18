@@ -32,17 +32,29 @@ def categorical_crossentropy(y_t,y_p):# it will give the loss for the multiclass
 
 
 class MultiClassLogisticRegression:
-    def __init__(self,n_iters=1000,learning_rate=0.01):
+    def __init__(self,n_iters=1000,learning_rate=0.01,lambda_=0.01):
         self.learning_rate=learning_rate
         self.n_iters=n_iters
+        self.lambda_=lambda_
         self.weights=None
         self.bias=None
     def compute_cost(self,X,y_t,w,b):#Y_t=true, y_p=predicted
+        lambda_=self.lambda_
         z=np.dot(X,w)+b
         probability=softmax(z)
         loss=categorical_crossentropy(y_t,probability)
+        lambda_loss=0
+        m,n=X.shape
+        r,s=w.shape
+        for i in range(r):
+            for j in range (s):
+                lambda_loss+=(w[i][j])**2
+        lambda_loss=(lambda_/(2*m))*lambda_loss
+        loss=loss+lambda_loss
         return loss
+    
     def compute_gradient(self,x,y,w,b):
+        lambda_=self.lambda_
         dz=0
         dw=0
         db=0
@@ -52,7 +64,7 @@ class MultiClassLogisticRegression:
         probability=softmax(z)
         dz=probability-y
         dz=dz/m
-        dw=np.dot(x.transpose(),dz)
+        dw=np.dot(x.transpose(),dz)+(lambda_/m)*w
         # for i in range (k):
         #     for j in range(m):
         #         db[i]+=dz[j][i]
@@ -63,6 +75,7 @@ class MultiClassLogisticRegression:
     
     def fit(self,x,y):#it will give us the updated weights and biases
         n_iters=self.n_iters
+        lambda_=self.lambda_
         learning_rate=self.learning_rate
         m,n=x.shape
         m,k=y.shape
